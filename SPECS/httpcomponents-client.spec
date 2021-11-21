@@ -4,12 +4,13 @@
 Name:              httpcomponents-client
 Summary:           HTTP agent implementation based on httpcomponents HttpCore
 Version:           4.5.5
-Release:           4%{?dist}
+Release:           5%{?dist}
 License:           ASL 2.0
 URL:               http://hc.apache.org/
 Source0:           http://www.apache.org/dist/httpcomponents/httpclient/source/%{name}-%{version}-src.tar.gz
 
 Patch0:            0001-Use-system-copy-of-effective_tld_names.dat.patch
+Patch1:            0002-Incorrect-handling-of-malformed-authority-component-.patch
 
 BuildArch:         noarch
 
@@ -58,6 +59,7 @@ Summary:        API documentation for %{name}
 %prep
 %setup -q -n %{name}-%{version}
 %patch0 -p1
+%patch1 -p1
 
 %mvn_package :httpclient-cache cache
 
@@ -185,6 +187,10 @@ rm -r httpclient-cache/src/*/java/org/apache/http/impl/client/cache/ehcache
 %doc LICENSE.txt NOTICE.txt
 
 %changelog
+* Sat Sep 25 2021 Mikolaj Izdebski <mizdebsk@redhat.com> - 4.5.5-5
+- Fix incorrect handling of malformed authority component in request URIs
+- Resolves: CVE-2020-13956
+
 * Mon Mar 19 2018 Michael Simacek <msimacek@redhat.com> - 4.5.5-4
 - Fix FTBFS (weak crypto in test data)
 
