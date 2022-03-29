@@ -1,7 +1,7 @@
 Name:              httpcomponents-client
 Summary:           HTTP agent implementation based on httpcomponents HttpCore
 Version:           4.5.10
-Release:           3%{?dist}
+Release:           4%{?dist}
 License:           ASL 2.0
 URL:               http://hc.apache.org/
 Source0:           http://www.apache.org/dist/httpcomponents/httpclient/source/%{name}-%{version}-src.tar.gz
@@ -9,6 +9,7 @@ BuildArch:         noarch
 
 Patch0:            0001-Use-system-copy-of-effective_tld_names.dat.patch
 Patch1:            0002-Port-to-mockito-2.patch
+Patch2:            0003-Incorrect-handling-of-malformed-authority-component-.patch
 
 BuildRequires:     maven-local-openjdk8
 BuildRequires:     %{?module_prefix}mvn(commons-codec:commons-codec)
@@ -47,6 +48,7 @@ encouraged to upgrade.
 %setup -q -n %{name}-%{version}
 %patch0 -p1
 %patch1 -p1
+%patch2 -p1
 
 %mvn_package :::tests: __noinstall
 
@@ -126,6 +128,10 @@ rm httpclient/src/test/java/org/apache/http/client/config/TestRequestConfig.java
 %doc README.txt RELEASE_NOTES.txt
 
 %changelog
+* Sat Sep 25 2021 Mikolaj Izdebski <mizdebsk@redhat.com> - 4.5.10-4
+- Fix incorrect handling of malformed authority component in request URIs
+- Resolves: CVE-2020-13956
+
 * Sat Jan 25 2020 Mikolaj Izdebski <mizdebsk@redhat.com> - 4.5.10-3
 - Build with OpenJDK 8
 
